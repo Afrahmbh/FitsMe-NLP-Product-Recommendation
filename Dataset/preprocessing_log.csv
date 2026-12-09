@@ -1,0 +1,8 @@
+step,rows_before,rows_removed,rows_after,note
+remove empty review text,1551496,1809,1549687,
+remove invalid rating (not 1-5),1549687,0,1549687,
+duplicates inside a product,1549687,3871,1545816,
+copies across product variants (mini/full),1545816,122331,1423485,
+drop too short (< 3 words),1423485,38476,1385009,
+drop links and promo-like reviews,1385009,705,1384304,
+keep eligible product types with English text (modeling pool),1384304,442444,941860,other rows stay in reviews_clean.csv

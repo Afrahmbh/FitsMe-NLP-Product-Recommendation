@@ -1,0 +1,332 @@
+{
+  "created": "2026-12-04",
+  "config": {
+    "SEED": 42,
+    "DOUBLE_LABEL_N": 60,
+    "SEPHORA_DIR": null,
+    "AMAZON_DIR": "data/raw/amazon",
+    "EXTERNAL_DIR": null,
+    "SCRAPED_DIR": null,
+    "USE_SEPHORA": true,
+    "USE_AMAZON": true,
+    "USE_SCRAPED": true,
+    "AMAZON_CATEGORIES": [
+      "Beauty_and_Personal_Care",
+      "Health_and_Household"
+    ],
+    "AMAZON_TOP_PRODUCTS_PER_SUBCATEGORY": {
+      "default": 60,
+      "Shampoo": 300
+    },
+    "AMAZON_RAW_CAP_PER_PRODUCT": 600,
+    "AMAZON_MAX_LINES": null,
+    "DOWNLOAD_AMAZON": true,
+    "AMAZON_REVIEW_MAX_GB": 3.0,
+    "TRANSLATE_ARABIC": true,
+    "MIN_WORDS": 3,
+    "MIN_REVIEWS_PER_PRODUCT": 30,
+    "TARGET_PER_CATEGORY": 8000,
+    "MAX_PRODUCTS_PER_CATEGORY": 400,
+    "PER_PRODUCT_CAP": 300,
+    "NON_POSITIVE_SHARE": [
+      0.35,
+      0.15
+    ],
+    "GOLD_PER_CATEGORY": 150,
+    "HELDOUT_PRODUCT_FRAC": 0.1,
+    "HELDOUT_SOURCE": null
+  },
+  "sources": {
+    "Sephora": {
+      "dataset": "Sephora Products and Skincare Reviews (Kaggle: nadyinky)",
+      "url": "https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews",
+      "location": "/kaggle/input/sephora-products-and-skincare-reviews",
+      "files": [
+        "reviews_0-250.csv",
+        "reviews_1250-end.csv",
+        "reviews_250-500.csv",
+        "reviews_500-750.csv",
+        "reviews_750-1250.csv"
+      ],
+      "access_date": "2026-12-04",
+      "note": "Review files may be a subset of the full Kaggle release; re-run with your copy to update counts."
+    },
+    "Amazon": {
+      "dataset": "Amazon Reviews 2023 (McAuley Lab)",
+      "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023",
+      "location": "data/raw/amazon",
+      "files": [
+        "Beauty_and_Personal_Care",
+        "Health_and_Household"
+      ],
+      "access_date": "2026-12-04",
+      "note": "At most 600 reviews read per product"
+    },
+    "Noon": {
+      "dataset": "Noon (files provided by the team)",
+      "url": "https://www.noon.com",
+      "location": "data/raw/external",
+      "files": [
+        "FIT2ME_external_reviews_FINAL.csv"
+      ],
+      "access_date": "2026-11-25",
+      "note": "permission/licence: Collected via Apify public-review scraper for university coursework; reuse permission/licence not independently verified."
+    },
+    "iHerb": {
+      "dataset": "iHerb (files provided by the team)",
+      "url": "https://www.iherb.com",
+      "location": "data/raw/external",
+      "files": [
+        "FIT2ME_external_reviews_FINAL.csv"
+      ],
+      "access_date": "2026-11-26",
+      "note": "permission/licence: Collected via Apify public-review scraper for university coursework; reuse permission/licence not independently verified."
+    }
+  },
+  "counts": {
+    "products": 3820,
+    "eligible_products": 2529,
+    "reviews_raw": 1551496,
+    "reviews_clean": 1384304,
+    "modeling_pool": 941860,
+    "sample": 24415,
+    "gold_sheet": 450
+  },
+  "duplicates_removed": {
+    "exact_within_product": 3871,
+    "across_variants": 122331
+  },
+  "rating_distribution_pool_pct": {
+    "1.0": 7.45,
+    "2.0": 4.66,
+    "3.0": 7.07,
+    "4.0": 15.01,
+    "5.0": 65.81
+  },
+  "language_counts": {
+    "en": 1377851,
+    "other_latin": 6260,
+    "ar": 157,
+    "other": 36
+  },
+  "translated_reviews": 157,
+  "missing_values_pct_raw": {
+    "% missing (Amazon)": {
+      "original_text": 0.08,
+      "review_title": 0.0,
+      "rating": 0.0,
+      "review_date": 0.0,
+      "brand": 6.97,
+      "reported_skin_type": 100.0
+    },
+    "% missing (Noon)": {
+      "original_text": 0.0,
+      "review_title": 14.53,
+      "rating": 0.0,
+      "review_date": 0.0,
+      "brand": 0.0,
+      "reported_skin_type": 100.0
+    },
+    "% missing (Sephora)": {
+      "original_text": 0.13,
+      "review_title": 28.39,
+      "rating": 0.0,
+      "review_date": 0.0,
+      "brand": 0.0,
+      "reported_skin_type": 10.19
+    },
+    "% missing (iHerb)": {
+      "original_text": 0.0,
+      "review_title": 0.0,
+      "rating": 0.0,
+      "review_date": 0.0,
+      "brand": 0.0,
+      "reported_skin_type": 100.0
+    }
+  },
+  "coverage": [
+    {
+      "source": "Amazon",
+      "category": "Haircare",
+      "products": 496,
+      "public_reviews": 2986577.0,
+      "obtained": 93106.0,
+      "usable": 85299.0,
+      "obtained / public": 0.03,
+      "usable / obtained": 0.92
+    },
+    {
+      "source": "Amazon",
+      "category": "Skincare",
+      "products": 245,
+      "public_reviews": 5569568.0,
+      "obtained": 78488.0,
+      "usable": 72537.0,
+      "obtained / public": 0.01,
+      "usable / obtained": 0.92
+    },
+    {
+      "source": "Amazon",
+      "category": "Supplements",
+      "products": 720,
+      "public_reviews": 10551021.0,
+      "obtained": 285048.0,
+      "usable": 253316.0,
+      "obtained / public": 0.03,
+      "usable / obtained": 0.89
+    },
+    {
+      "source": "Noon",
+      "category": "Haircare",
+      "products": 1,
+      "public_reviews": null,
+      "obtained": 97.0,
+      "usable": 69.0,
+      "obtained / public": null,
+      "usable / obtained": 0.71
+    },
+    {
+      "source": "Noon",
+      "category": "Skincare",
+      "products": 1,
+      "public_reviews": null,
+      "obtained": 20.0,
+      "usable": 19.0,
+      "obtained / public": null,
+      "usable / obtained": 0.95
+    },
+    {
+      "source": "Sephora",
+      "category": "Skincare",
+      "products": 1060,
+      "public_reviews": 556726.0,
+      "obtained": 558791.0,
+      "usable": 530297.0,
+      "obtained / public": 1.0,
+      "usable / obtained": 0.95
+    },
+    {
+      "source": "iHerb",
+      "category": "Skincare",
+      "products": 4,
+      "public_reviews": 200525.0,
+      "obtained": 138.0,
+      "usable": 136.0,
+      "obtained / public": 0.0,
+      "usable / obtained": 0.99
+    },
+    {
+      "source": "iHerb",
+      "category": "Supplements",
+      "products": 2,
+      "public_reviews": 819418.0,
+      "obtained": 188.0,
+      "usable": 187.0,
+      "obtained / public": 0.0,
+      "usable / obtained": 0.99
+    }
+  ],
+  "split_sizes": {
+    "train": 15136,
+    "val": 3247,
+    "test": 3239,
+    "test_unseen_product": 2382,
+    "test_unseen_source": 411
+  },
+  "categories_with_data": [
+    "Skincare",
+    "Haircare",
+    "Supplements"
+  ],
+  "categories_without_data": [],
+  "translation_quality_review": {
+    "method": "AI-assisted Arabic-to-English review (GPT-6.2; source text checked)",
+    "reviewed_matches": 146,
+    "other_translations": 11,
+    "independent_bilingual_validation": "not performed",
+    "note": "Unseen Arabic originals use MarianMT and require review; translation warnings and content notes are not verified labels."
+  },
+  "metadata_handling": {
+    "missing_counts": {
+      "price": 281,
+      "currency": 8,
+      "ingredients": 1596,
+      "product_url": 2351,
+      "brand": 98,
+      "subcategory": 1291,
+      "public_review_count": 2
+    },
+    "policy": "Keep missing as null; defer verified prices/currency and ingredients to recommendation phase. Never impute unknown price as zero or mean. Unknown prices are not eligible for budget-constrained ranking."
+  },
+  "source_imbalance": {
+    "sample_source_counts": {
+      "Amazon": 19684,
+      "Sephora": 4320,
+      "iHerb": 323,
+      "Noon": 88
+    },
+    "external_category_counts": [
+      {
+        "source": "Noon",
+        "category": "Haircare",
+        "reviews": 69
+      },
+      {
+        "source": "Noon",
+        "category": "Skincare",
+        "reviews": 19
+      },
+      {
+        "source": "iHerb",
+        "category": "Skincare",
+        "reviews": 136
+      },
+      {
+        "source": "iHerb",
+        "category": "Supplements",
+        "reviews": 187
+      }
+    ],
+    "external_sentiment_counts": [
+      {
+        "source": "Noon",
+        "sentiment_weak": "negative",
+        "reviews": 17
+      },
+      {
+        "source": "Noon",
+        "sentiment_weak": "neutral",
+        "reviews": 5
+      },
+      {
+        "source": "Noon",
+        "sentiment_weak": "positive",
+        "reviews": 66
+      },
+      {
+        "source": "iHerb",
+        "sentiment_weak": "neutral",
+        "reviews": 3
+      },
+      {
+        "source": "iHerb",
+        "sentiment_weak": "positive",
+        "reviews": 320
+      }
+    ],
+    "policy": "Report source-level metrics; uneven source, category and weak sentiment coverage; no held-out source tuning."
+  },
+  "reuse_permissions": {
+    "status": "not independently verified",
+    "policy": "Verify source licenses, site terms and required permissions before distribution or further use; restrict access meanwhile."
+  },
+  "notes": {
+    "min_words": 3,
+    "dropped_links_and_promo": true,
+    "side_effect_note": "keyword rules with negation check; a note about what a customer wrote, not verified",
+    "profile_tags": "only what the reviewer wrote, plus the self-reported Sephora skin type",
+    "eval_weight": "moves the sample rating mix back to the natural mix (evaluation only)",
+    "double_labeled_gold": 60,
+    "external_sources": "Noon and iHerb are helper data only (exploratory test)"
+  }
+}
